@@ -1,0 +1,34 @@
+# Build artifacts
+*.o
+*.elf
+*.hex
+*.bin
+*.lst
+*.map
+
+# Editor & IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Build directories
+build/
+dist/
+obj/
+
+# Temporary files
+*.tmp
+*.bak
+*.old
+
+# Compiler cache
+.gcc-cache/
+ccache/
+
+# Documentation cache
+docs/datasheets/*.pdf
+!docs/datasheets/.gitkeep

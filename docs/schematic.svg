@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 1000 800">
+  <defs>
+    <style>
+      .ic { fill: #f0f0f0; stroke: #000; stroke-width: 2; }
+      .text { font-family: Arial, sans-serif; font-size: 11px; }
+      .label { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; }
+      .pin-text { font-family: monospace; font-size: 9px; }
+      .net { stroke: #000; stroke-width: 1.5; }
+      .dot { fill: #000; }
+      .power { stroke: #FF0000; stroke-width: 2; }
+      .gnd { stroke: #000; stroke-width: 2; }
+      .signal { stroke: #0066CC; stroke-width: 2; }
+    </style>
+  </defs>
+
+  <!-- Title -->
+  <text x="500" y="25" text-anchor="middle" class="label" font-size="18">POV LED Display Schematic</text>
+
+  <!-- ===== ATmega328P MCU (center) ===== -->
+  <g id="mcu">
+    <rect x="350" y="200" width="120" height="200" class="ic"/>
+    <text x="410" y="220" text-anchor="middle" class="label">ATmega328P</text>
+
+    <!-- Left side pins -->
+    <line x1="350" y1="240" x2="340" y2="240" class="net"/>
+    <text x="335" y="245" text-anchor="end" class="pin-text">PB0</text>
+
+    <line x1="350" y1="255" x2="340" y2="255" class="net"/>
+    <text x="335" y="260" text-anchor="end" class="pin-text">PB1</text>
+
+    <line x1="350" y1="270" x2="340" y2="270" class="net"/>
+    <text x="335" y="275" text-anchor="end" class="pin-text">PB2</text>
+
+    <line x1="350" y1="285" x2="340" y2="285" class="net"/>
+    <text x="335" y="290" text-anchor="end" class="pin-text">PB3</text>
+
+    <line x1="350" y1="300" x2="340" y2="300" class="net"/>
+    <text x="335" y="305" text-anchor="end" class="pin-text">PB4</text>
+
+    <line x1="350" y1="315" x2="340" y2="315" class="net"/>
+    <text x="335" y="320" text-anchor="end" class="pin-text">PB5</text>
+
+    <line x1="350" y1="330" x2="340" y2="330" class="net"/>
+    <text x="335" y="335" text-anchor="end" class="pin-text">PB6</text>
+
+    <line x1="350" y1="345" x2="340" y2="345" class="net"/>
+    <text x="335" y="350" text-anchor="end" class="pin-text">PB7</text>
+
+    <!-- Right side pins -->
+    <line x1="470" y1="240" x2="480" y2="240" class="net"/>
+    <text x="485" y="245" text-anchor="start" class="pin-text">PD2 (INT0)</text>
+
+    <line x1="470" y1="255" x2="480" y2="255" class="net"/>
+    <text x="485" y="260" text-anchor="start" class="pin-text">PD3</text>
+
+    <line x1="470" y1="270" x2="480" y2="270" class="net"/>
+    <text x="485" y="275" text-anchor="start" class="pin-text">XTAL1</text>
+
+    <line x1="470" y1="285" x2="480" y2="285" class="net"/>
+    <text x="485" y="290" text-anchor="start" class="pin-text">XTAL2</text>
+
+    <line x1="470" y1="315" x2="480" y2="315" class="power"/>
+    <text x="485" y="320" text-anchor="start" class="pin-text">VCC</text>
+
+    <line x1="470" y1="330" x2="480" y2="330" class="gnd"/>
+    <text x="485" y="335" text-anchor="start" class="pin-text">GND</text>
+  </g>
+
+  <!-- ===== PORTB LED Outputs (Left) ===== -->
+  <g id="led-column">
+    <text x="250" y="220" class="label">LED Column (PORTB)</text>
+
+    <!-- PB0 -->
+    <line x1="340" y1="240" x2="280" y2="240" class="signal"/>
+    <line x1="280" y1="240" x2="280" y2="250" class="net"/>
+    <rect x="265" y="250" width="30" height="15" fill="none" stroke="#000" stroke-width="1"/>
+    <text x="280" y="260" text-anchor="middle" class="pin-text">220Ω</text>
+    <line x1="280" y1="265" x2="280" y2="280" class="net"/>
+    <circle cx="280" cy="280" r="6" fill="#FF4444" stroke="#000" stroke-width="1"/>
+    <text x="280" y="285" text-anchor="middle" class="pin-text">D0</text>
+
+    <!-- PB1 -->
+    <line x1="340" y1="255" x2="260" y2="255" class="signal"/>
+    <line x1="260" y1="255" x2="260" y2="265" class="net"/>
+    <rect x="245" y="265" width="30" height="15" fill="none" stroke="#000" stroke-width="1"/>
+    <text x="260" y="275" text-anchor="middle" class="pin-text">220Ω</text>
+    <line x1="260" y1="280" x2="260" y2="295" class="net"/>
+    <circle cx="260" cy="295" r="6" fill="#FF4444" stroke="#000" stroke-width="1"/>
+    <text x="260" y="300" text-anchor="middle" class="pin-text">D1</text>
+
+    <!-- Remaining LEDs (simplified) -->
+    <text x="200" y="340" font-size="10" class="text">(D2–D7 similar)</text>
+
+    <!-- Common cathode -->
+    <line x1="280" y1="286" x2="240" y2="350" class="gnd" stroke-dasharray="5,5"/>
+    <line x1="260" y1="301" x2="240" y2="350" class="gnd" stroke-dasharray="5,5"/>
+    <line x1="240" y1="350" x2="220" y2="380" class="gnd"/>
+    <text x="220" y="395" class="pin-text">GND</text>
+  </g>
+
+  <!-- ===== INT0 Hall Sensor Circuit (Right top) ===== -->
+  <g id="hall-sensor">
+    <text x="650" y="220" class="label">Hall Effect Sensor</text>
+
+    <!-- Hall sensor symbol -->
+    <rect x="650" y="240" width="60" height="40" fill="#FFF8DC" stroke="#000" stroke-width="2"/>
+    <text x="680" y="268" text-anchor="middle" class="pin-text">A3144</text>
+
+    <!-- Power supply -->
+    <line x1="680" y1="240" x2="680" y2="220" class="power"/>
+    <text x="700" y="225" class="pin-text">+5V</text>
+
+    <!-- Output to INT0 -->
+    <line x1="710" y1="260" x2="730" y2="260" class="signal"/>
+    <line x1="730" y1="260" x2="730" y2="240" class="signal"/>
+    <line x1="730" y1="240" x2="480" y2="240" class="signal"/>
+    <text x="735" y="255" class="pin-text">to INT0</text>
+
+    <!-- Bypass cap -->
+    <line x1="680" y1="280" x2="680" y2="310" class="gnd"/>
+    <line x1="670" y1="300" x2="690" y2="300" class="net"/>
+    <line x1="670" y1="305" x2="690" y2="305" class="net"/>
+    <text x="700" y="305" class="pin-text">100nF</text>
+    <line x1="680" y1="310" x2="680" y2="330" class="gnd"/>
+    <text x="680" y="345" text-anchor="middle" class="pin-text">GND</text>
+  </g>
+
+  <!-- ===== Crystal Circuit (Right bottom) ===== -->
+  <g id="crystal">
+    <text x="650" y="420" class="label">16 MHz Crystal & Load Caps</text>
+
+    <!-- Crystal symbol -->
+    <rect x="660" y="450" width="40" height="30" fill="none" stroke="#000" stroke-width="2"/>
+    <line x1="655" y1="460" x2="665" y2="460" class="net" stroke-width="3"/>
+    <line x1="655" y1="470" x2="665" y2="470" class="net" stroke-width="3"/>
+    <line x1="695" y1="460" x2="705" y2="460" class="net" stroke-width="3"/>
+    <line x1="695" y1="470" x2="705" y2="470" class="net" stroke-width="3"/>
+    <text x="680" y="500" text-anchor="middle" class="pin-text">16 MHz</text>
+
+    <!-- XTAL1 to MCU -->
+    <line x1="655" y1="460" x2="620" y2="460" class="net"/>
+    <line x1="620" y1="460" x2="620" y2="270" class="net"/>
+    <line x1="620" y1="270" x2="480" y2="270" class="net"/>
+    <text x="615" y="365" class="pin-text">XTAL1</text>
+
+    <!-- XTAL2 to MCU -->
+    <line x1="655" y1="470" x2="630" y2="470" class="net"/>
+    <line x1="630" y1="470" x2="630" y2="285" class="net"/>
+    <line x1="630" y1="285" x2="480" y2="285" class="net"/>
+    <text x="625" y="380" class="pin-text">XTAL2</text>
+
+    <!-- Load caps (20 pF each) -->
+    <!-- Cap on XTAL1 -->
+    <line x1="620" y1="270" x2="600" y2="270" class="net"/>
+    <line x1="590" y1="260" x2="590" y2="280" class="net"/>
+    <line x1="588" y1="260" x2="588" y2="280" class="net"/>
+    <line x1="590" y1="280" x2="590" y2="300" class="gnd"/>
+    <text x="575" y="280" class="pin-text">20pF</text>
+
+    <!-- Cap on XTAL2 -->
+    <line x1="630" y1="285" x2="640" y2="285" class="net"/>
+    <line x1="650" y1="275" x2="650" y2="295" class="net"/>
+    <line x1="652" y1="275" x2="652" y2="295" class="net"/>
+    <line x1="650" y1="295" x2="650" y2="315" class="gnd"/>
+    <text x="655" y="295" class="pin-text">20pF</text>
+  </g>
+
+  <!-- ===== Power Distribution (bottom) ===== -->
+  <g id="power">
+    <text x="500" y="650" text-anchor="middle" class="label">Power & Decoupling</text>
+
+    <!-- +5V Rail -->
+    <line x1="200" y1="700" x2="800" y2="700" class="power"/>
+    <text x="180" y="705" text-anchor="end" class="pin-text">+5V</text>
+
+    <!-- GND Rail -->
+    <line x1="200" y1="730" x2="800" y2="730" class="gnd"/>
+    <text x="180" y="735" text-anchor="end" class="pin-text">GND</text>
+
+    <!-- Main cap (10µF) -->
+    <line x1="300" y1="700" x2="300" y2="710" class="net"/>
+    <line x1="290" y1="710" x2="310" y2="710" class="net"/>
+    <line x1="290" y1="720" x2="310" y2="720" class="net"/>
+    <line x1="300" y1="720" x2="300" y2="730" class="net"/>
+    <text x="280" y="720" class="pin-text">10µF</text>
+
+    <!-- Bypass cap (0.1µF) -->
+    <line x1="450" y1="700" x2="450" y2="710" class="net"/>
+    <line x1="445" y1="710" x2="455" y2="710" class="net"/>
+    <line x1="445" y1="720" x2="455" y2="720" class="net"/>
+    <line x1="450" y1="720" x2="450" y2="730" class="net"/>
+    <text x="430" y="720" class="pin-text">0.1µF</text>
+
+    <!-- Bypass cap 2 -->
+    <line x1="600" y1="700" x2="600" y2="710" class="net"/>
+    <line x1="595" y1="710" x2="605" y2="710" class="net"/>
+    <line x1="595" y1="720" x2="605" y2="720" class="net"/>
+    <line x1="600" y1="720" x2="600" y2="730" class="net"/>
+    <text x="580" y="720" class="pin-text">0.1µF</text>
+  </g>
+
+  <!-- ===== Connection points to MCU ===== -->
+  <!-- VCC -->
+  <line x1="480" y1="315" x2="550" y2="315" class="power"/>
+  <line x1="550" y1="315" x2="550" y2="700" class="power"/>
+  <line x1="450" y1="700" x2="550" y2="700" class="power"/>
+
+  <!-- GND -->
+  <line x1="480" y1="330" x2="560" y2="330" class="gnd"/>
+  <line x1="560" y1="330" x2="560" y2="730" class="gnd"/>
+  <line x1="450" y1="730" x2="560" y2="730" class="gnd"/>
+
+  <!-- ===== Legend ===== -->
+  <text x="50" y="550" class="label">Signal Legend:</text>
+  <line x1="50" y1="560" x2="100" y2="560" class="power"/>
+  <text x="110" y="565" class="text">+5V Supply</text>
+
+  <line x1="50" y1="580" x2="100" y2="580" class="gnd"/>
+  <text x="110" y="585" class="text">Ground</text>
+
+  <line x1="50" y1="600" x2="100" y2="600" class="signal"/>
+  <text x="110" y="605" class="text">Signal/Data</text>
+
+  <!-- Notes -->
+  <text x="50" y="750" font-size="10" class="text">Note: All pins shown; MCU runs at F_CPU=16MHz with external crystal.</text>
+  <text x="50" y="765" font-size="10" class="text">INT0 (PD2) triggers on magnet pass. Timer1 CTC outputs to PORTB (D0–D7) every calculated interval.</text>
+</svg>
